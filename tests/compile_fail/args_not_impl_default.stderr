@@ -7,10 +7,12 @@ error[E0277]: the trait bound `TestArgs: Default` is not satisfied
 note: required by a bound in `proptest::arbitrary::Arbitrary::Parameters`
  --> $CARGO/proptest-$VERSION/src/arbitrary/traits.rs
   |
+  | pub trait Arbitrary: Sized + fmt::Debug {
+...
   |     type Parameters: Default;
   |                      ^^^^^^^ required by this bound in `Arbitrary::Parameters`
 help: consider annotating `TestArgs` with `#[derive(Default)]`
   |
- 2 + #[derive(Default)]
- 3 | struct TestArgs {
-   |
+2 + #[derive(Default)]
+3 | struct TestArgs {
+  |
