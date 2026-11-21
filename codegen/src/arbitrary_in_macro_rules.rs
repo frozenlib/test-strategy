@@ -136,23 +136,24 @@ fn transform_test_function(fn_item: &mut ItemFn) {
     for stmt in &fn_item.block.stmts {
         match stmt {
             Stmt::Item(item @ (Item::Struct(_) | Item::Enum(_)))
-                if has_derive_arbitrary_attr(item.attrs()) => {
-                    has_types = true;
+                if has_derive_arbitrary_attr(item.attrs()) =>
+            {
+                has_types = true;
 
-                    let traits = extract_derive_traits(item.attrs());
-                    let macro_name = generate_macro_name(&traits);
+                let traits = extract_derive_traits(item.attrs());
+                let macro_name = generate_macro_name(&traits);
 
-                    let mut cleaned_item = item.clone();
-                    cleaned_item
-                        .attrs_mut()
-                        .retain(|attr| !attr.path().is_ident("derive"));
+                let mut cleaned_item = item.clone();
+                cleaned_item
+                    .attrs_mut()
+                    .retain(|attr| !attr.path().is_ident("derive"));
 
-                    let macro_ident = syn::Ident::new(&macro_name, proc_macro2::Span::call_site());
-                    let macro_call: Stmt = parse_quote! {
-                        #macro_ident! { #cleaned_item };
-                    };
-                    modified_stmts.push(macro_call);
-                }
+                let macro_ident = syn::Ident::new(&macro_name, proc_macro2::Span::call_site());
+                let macro_call: Stmt = parse_quote! {
+                    #macro_ident! { #cleaned_item };
+                };
+                modified_stmts.push(macro_call);
+            }
             _ => {
                 modified_stmts.push(stmt.clone());
             }
