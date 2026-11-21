@@ -725,8 +725,8 @@ impl StrategyBuilder {
         }
 
         let mut args = Vec::new();
-        for idx in 0..self.fields.len() {
-            let key = &self.items[idx].key;
+        for item in self.items.iter().take(self.fields.len()) {
+            let key = &item.key;
             let value = key.to_dummy_ident();
             args.push(if let Some(key) = key.to_valid_ident() {
                 quote!(#key : #value)
